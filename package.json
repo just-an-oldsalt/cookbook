@@ -15,5 +15,8 @@
   },
   "devDependencies": {
     "wrangler": "4.151.2"
+  },
+  "overrides": {
+    "undici": "7.30.5"
   }
 }
