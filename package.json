@@ -11,7 +11,8 @@
     "build": "node build/cli.ts",
     "publish": "node build/cli.ts --publish",
     "test": "node --test \"test/**/*.test.ts\"",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "deploy:dev": "wrangler deploy --env dev"
   },
   "devDependencies": {
     "wrangler": "4.151.2"

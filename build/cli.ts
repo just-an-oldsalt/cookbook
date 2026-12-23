@@ -11,16 +11,17 @@
 //                   very first build)
 //
 // Environment:
-//   COOKBOOK_URL  where the current list is published; used for the
-//                 previous stats and for per-source fallbacks
-//                 (default https://cookbook.oldsalt.zone)
+//   COOKBOOK_URL     where the current list is published; used for the
+//                    previous stats and for per-source fallbacks
+//                    (default https://cookbook.oldsalt.zone)
+//   COOKBOOK_BUCKET  R2 bucket for --publish (default cookbook)
 
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { type Config, type Stats, buildList } from "./core.ts";
 
-const BUCKET = "cookbook";
+const BUCKET = process.env.COOKBOOK_BUCKET ?? "cookbook";
 const ROOT = new URL("..", import.meta.url).pathname;
 const DIST = join(ROOT, "dist");
 const BASE = (process.env.COOKBOOK_URL ?? "https://cookbook.oldsalt.zone").replace(/\/$/, "");

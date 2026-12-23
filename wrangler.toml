@@ -37,3 +37,22 @@ enabled = true
 type = "Text"
 globs = ["**/*.txt"]
 fallthrough = true
+
+# Manual-publish copy of the list, for Hallpass and other clients under test.
+# No cron: a scheduled build would overwrite a hand-published list.
+[env.dev]
+name = "cookbook-dev"
+
+routes = [
+  { pattern = "cookbook-dev.oldsalt.zone", custom_domain = true },
+]
+
+[env.dev.vars]
+BASE = "https://cookbook-dev.oldsalt.zone"
+
+[[env.dev.r2_buckets]]
+binding = "LIST"
+bucket_name = "cookbook-dev"
+
+[env.dev.triggers]
+crons = []

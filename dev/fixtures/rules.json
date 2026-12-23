@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "comment": "Public smoke rules for Hallpass Phase 2. Pair with cookbook list.txt (TEST-NET CIDR). Upload to cookbook.oldsalt.zone as rules.json.",
+  "rules": [
+    {
+      "name": "cookbook-allow-terminal-testnet",
+      "kind": "connection",
+      "action": "allow",
+      "rank": 100,
+      "direction": "outgoing",
+      "process_signing_ids": ["346JJCHZP7:com.apple.Terminal"],
+      "remote_addresses": ["198.51.100.0/24"],
+      "ports": [],
+      "protocols": [6, 17]
+    },
+    {
+      "name": "cookbook-dns-allow-api-exception",
+      "kind": "dns",
+      "action": "allow",
+      "rank": 200,
+      "remote_hostnames": ["api.rules-test.oldsalt.zone"]
+    },
+    {
+      "name": "cookbook-dns-deny-rules-test-zone",
+      "kind": "dns",
+      "action": "silent_deny",
+      "rank": 50,
+      "remote_domains": ["rules-test.oldsalt.zone"],
+      "dns_response": "nxdomain"
+    },
+    {
+      "name": "cookbook-audit-https-443",
+      "kind": "connection",
+      "action": "audit",
+      "rank": 10,
+      "direction": "outgoing",
+      "remote_hostnames": ["rules-test.oldsalt.zone"],
+      "ports": ["443"],
+      "protocols": [6]
+    }
+  ]
+}
